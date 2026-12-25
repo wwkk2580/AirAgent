@@ -1,0 +1,38 @@
+# Use the existing local PostgreSQL / Redis instead of the bundled ones.
+# Requires Docker Compose >= 2.24 (for !reset).
+services:
+  postgres:
+    profiles: ["bundled-unused"]
+  redis:
+    profiles: ["bundled-unused"]
+
+  backend:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres: !reset null
+      redis: !reset null
+
+  backend-celery:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres: !reset null
+      redis: !reset null
+
+  orchestration-service:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres: !reset null
+      redis: !reset null
+
+  orchestration-service-read-only:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres: !reset null
+
+  token-usage-daily:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
